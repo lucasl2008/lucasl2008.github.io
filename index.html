@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucas Leon — Desenvolvedor Full Stack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D1117;
+    --surface:#161B22;
+    --surface-2:#1F2630;
+    --border:#30363D;
+    --text:#E6EDF3;
+    --muted:#8B949E;
+    --gold:#E3B341;
+    --violet:#A371F7;
+    --green:#3FB950;
+    --font-display:'Space Grotesk',sans-serif;
+    --font-body:'Inter',sans-serif;
+    --font-mono:'IBM Plex Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--violet);color:#fff;}
+
+  a{color:inherit;text-decoration:none;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 6vw;
+    background:rgba(13,17,23,0.75);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .logo{
+    font-family:var(--font-mono);
+    font-weight:600;
+    font-size:0.95rem;
+    color:var(--gold);
+  }
+  .logo span{color:var(--muted);}
+  .nav-links{display:flex;gap:28px;font-family:var(--font-mono);font-size:0.85rem;color:var(--muted);}
+  .nav-links a{transition:color .2s;position:relative;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-links a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:120px 6vw 60px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);color:var(--green);font-size:0.85rem;
+    display:flex;align-items:center;gap:8px;margin-bottom:18px;
+  }
+  .eyebrow::before{content:'●';animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+  h1{
+    font-family:var(--font-display);
+    font-size:clamp(2.4rem,5.5vw,4.2rem);
+    font-weight:700;
+    line-height:1.05;
+    letter-spacing:-0.02em;
+  }
+  h1 .accent{color:var(--gold);}
+  .role{
+    font-family:var(--font-mono);
+    color:var(--muted);
+    font-size:1.1rem;
+    margin-top:16px;
+  }
+  .role .cursor{
+    display:inline-block;width:9px;height:1.1em;background:var(--violet);
+    margin-left:2px;vertical-align:text-bottom;
+    animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+  .hero-desc{
+    margin-top:24px;max-width:520px;color:var(--muted);font-size:1.02rem;
+  }
+  .hero-cta{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--font-mono);font-size:0.9rem;
+    padding:12px 22px;border-radius:6px;border:1px solid var(--border);
+    display:inline-flex;align-items:center;gap:8px;
+    transition:all .2s;
+  }
+  .btn-primary{background:var(--gold);color:#0D1117;border-color:var(--gold);font-weight:600;}
+  .btn-primary:hover{background:#f0c34a;transform:translateY(-2px);}
+  .btn-secondary:hover{border-color:var(--violet);color:var(--violet);transform:translateY(-2px);}
+  .btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+
+  /* Editor mockup */
+  .editor{
+    background:var(--surface);border:1px solid var(--border);border-radius:10px;
+    overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.45);
+  }
+  .editor-bar{
+    display:flex;align-items:center;gap:8px;padding:12px 16px;
+    background:var(--surface-2);border-bottom:1px solid var(--border);
+  }
+  .dot{width:11px;height:11px;border-radius:50%;}
+  .dot.r{background:#ff5f56;} .dot.y{background:#ffbd2e;} .dot.g{background:#27c93f;}
+  .filename{
+    margin-left:12px;font-family:var(--font-mono);font-size:0.8rem;color:var(--muted);
+  }
+  .editor-body{padding:22px 24px;font-family:var(--font-mono);font-size:0.88rem;line-height:1.9;}
+  .ln{color:#4b5563;display:inline-block;width:22px;user-select:none;}
+  .code .key{color:#7ee787;}
+  .code .str{color:#a5d6ff;}
+  .code .prop{color:#79c0ff;}
+  .code .punct{color:var(--muted);}
+  .code .comment{color:#6e7681;font-style:italic;}
+  #typed-line{white-space:pre-wrap;}
+
+  section{padding:100px 6vw;max-width:1200px;margin:0 auto;}
+  .section-head{margin-bottom:48px;}
+  .tag{
+    font-family:var(--font-mono);color:var(--violet);font-size:0.8rem;
+    letter-spacing:0.08em;text-transform:uppercase;
+  }
+  h2{
+    font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,2.6rem);
+    margin-top:8px;
+  }
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+
+  /* ---------- ABOUT ---------- */
+  .about-wrap{display:grid;grid-template-columns:1.3fr 0.7fr;gap:50px;align-items:start;}
+  .about-text p{color:var(--muted);margin-bottom:16px;font-size:1.02rem;}
+  .about-text strong{color:var(--text);}
+  .stats{
+    display:grid;grid-template-columns:1fr 1fr;gap:16px;
+  }
+  .stat-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:8px;
+    padding:20px;text-align:center;
+  }
+  .stat-num{font-family:var(--font-display);font-size:1.9rem;font-weight:700;color:var(--gold);}
+  .stat-label{font-family:var(--font-mono);font-size:0.72rem;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.06em;}
+
+  /* ---------- SKILLS ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:44px;}
+  .chip{
+    font-family:var(--font-mono);font-size:0.88rem;
+    padding:10px 16px;border:1px solid var(--border);border-radius:20px;
+    display:flex;align-items:center;gap:8px;background:var(--surface);
+    transition:transform .2s, border-color .2s;
+  }
+  .chip:hover{transform:translateY(-3px);border-color:var(--violet);}
+  .chip .dotcolor{width:9px;height:9px;border-radius:50%;}
+
+  .lang-bars{display:flex;flex-direction:column;gap:14px;}
+  .lang-row{display:grid;grid-template-columns:140px 1fr 60px;align-items:center;gap:14px;font-family:var(--font-mono);font-size:0.85rem;}
+  .lang-track{height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden;}
+  .lang-fill{height:100%;border-radius:4px;width:0;transition:width 1.2s cubic-bezier(.22,1,.36,1);}
+
+  /* ---------- PROJECTS / RANKING ---------- */
+  .board{display:flex;flex-direction:column;gap:14px;}
+  .repo-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:10px;
+    padding:22px 24px;display:grid;grid-template-columns:56px 1fr 200px;gap:20px;align-items:center;
+    transition:border-color .25s, transform .25s;
+  }
+  .repo-card:hover{border-color:var(--gold);transform:translateX(4px);}
+  .repo-card.top1{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold), 0 10px 30px rgba(227,179,65,0.12);}
+  .rank{
+    font-family:var(--font-display);font-size:1.6rem;font-weight:700;color:var(--muted);text-align:center;
+  }
+  .rank.medal{font-size:1.9rem;}
+  .repo-name{font-family:var(--font-mono);font-size:1.05rem;font-weight:600;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .repo-name a:hover{color:var(--gold);}
+  .promising-badge{
+    font-family:var(--font-mono);font-size:0.65rem;background:var(--green);color:#0D1117;
+    padding:3px 8px;border-radius:12px;font-weight:600;letter-spacing:.03em;
+  }
+  .repo-desc{color:var(--muted);font-size:0.9rem;margin-top:6px;}
+  .repo-meta{display:flex;gap:16px;margin-top:10px;font-family:var(--font-mono);font-size:0.78rem;color:var(--muted);flex-wrap:wrap;}
+  .repo-meta span{display:flex;align-items:center;gap:5px;}
+  .score-wrap{text-align:right;}
+  .score-num{font-family:var(--font-mono);font-size:0.85rem;color:var(--gold);margin-bottom:6px;}
+  .score-track{height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden;}
+  .score-fill{height:100%;background:linear-gradient(90deg,var(--violet),var(--gold));width:0;transition:width 1s cubic-bezier(.22,1,.36,1);}
+
+  .state-msg{font-family:var(--font-mono);color:var(--muted);font-size:0.9rem;padding:30px 0;text-align:center;}
+  .spinner{
+    width:22px;height:22px;border:2px solid var(--border);border-top-color:var(--gold);
+    border-radius:50%;margin:0 auto 14px;animation:spin 0.8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  footer{
+    padding:60px 6vw;border-top:1px solid var(--border);
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;
+  }
+  .footer-name{font-family:var(--font-mono);color:var(--muted);font-size:0.85rem;}
+  .footer-link{
+    font-family:var(--font-mono);font-size:0.9rem;border:1px solid var(--border);
+    padding:10px 20px;border-radius:6px;transition:all .2s;
+  }
+  .footer-link:hover{border-color:var(--gold);color:var(--gold);}
+
+  @media(max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .about-wrap{grid-template-columns:1fr;}
+    .repo-card{grid-template-columns:40px 1fr;}
+    .score-wrap{grid-column:1/-1;text-align:left;margin-top:6px;}
+    .nav-links{display:none;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:0.01ms !important;transition-duration:0.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">lucasl2008<span>.dev</span></div>
+  <div class="nav-links">
+    <a href="#sobre">sobre</a>
+    <a href="#skills">skills</a>
+    <a href="#projetos">projetos</a>
+    <a href="#contato">contato</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">disponível para novos projetos</div>
+      <h1>Lucas Leon<br><span class="accent">Oliveira de Menezes</span></h1>
+      <div class="role">&gt; desenvolvedor_full_stack<span class="cursor"></span></div>
+      <p class="hero-desc">
+        Construo aplicações web do front ao back — de interfaces em HTML, CSS e JavaScript
+        a APIs e serviços em Java e Node.js. Gosto de transformar ideias em produtos
+        funcionais, aprendendo novas tecnologias no processo.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://github.com/lucasl2008" target="_blank" rel="noopener">Ver no GitHub →</a>
+        <a class="btn btn-secondary" href="#projetos">Ver projetos ranqueados</a>
+      </div>
+    </div>
+
+    <div class="editor reveal">
+      <div class="editor-bar">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <div class="filename">lucas.js</div>
+      </div>
+      <div class="editor-body code">
+        <div><span class="ln">1</span><span class="key">const</span> <span class="prop">dev</span> <span class="punct">=</span> <span class="punct">{</span></div>
+        <div><span class="ln">2</span>&nbsp;&nbsp;<span class="prop">nome</span><span class="punct">:</span> <span class="str">"Lucas Leon Oliveira de Menezes"</span><span class="punct">,</span></div>
+        <div><span class="ln">3</span>&nbsp;&nbsp;<span class="prop">cargo</span><span class="punct">:</span> <span class="str">"Desenvolvedor Full Stack"</span><span class="punct">,</span></div>
+        <div><span class="ln">4</span>&nbsp;&nbsp;<span class="prop">stack</span><span class="punct">:</span> <span class="punct">[</span><span class="str">"HTML"</span><span class="punct">,</span> <span class="str">"CSS"</span><span class="punct">,</span> <span class="str">"JavaScript"</span><span class="punct">,</span></div>
+        <div><span class="ln">5</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="str">"Java"</span><span class="punct">,</span> <span class="str">"Node.js"</span><span class="punct">,</span> <span class="comment">/* +muitas outras */</span><span class="punct">]</span><span class="punct">,</span></div>
+        <div><span class="ln">6</span>&nbsp;&nbsp;<span class="prop">github</span><span class="punct">:</span> <span class="str">"@lucasl2008"</span><span class="punct">,</span></div>
+        <div><span class="ln">7</span>&nbsp;&nbsp;<span id="typed-line"><span class="prop">status</span><span class="punct">:</span> </span></div>
+        <div><span class="ln">8</span><span class="punct">}</span><span class="punct">;</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="section-head reveal">
+    <div class="tag">// sobre mim</div>
+    <h2>Quem escreveu esse código</h2>
+  </div>
+  <div class="about-wrap reveal">
+    <div class="about-text">
+      <p>
+        Meu nome é <strong>Lucas Leon Oliveira de Menezes</strong> e atuo como
+        <strong>desenvolvedor full stack</strong>. Meu primeiro contato com programação
+        foi em <strong>2020/2021</strong>, ainda de forma bem inicial — nada muito
+        aprofundado, e muita coisa que eu tentava entender não fazia sentido ainda.
+      </p>
+      <p>
+        Em <strong>2024</strong> entrei num curso de TI e foi aí que a ficha caiu de
+        verdade: já se passaram <strong>três anos</strong> de estudo contínuo e
+        aprofundamento, período em que também me formei em outros cursos na área.
+        Hoje trabalho tanto na construção de interfaces com HTML, CSS e JavaScript
+        quanto na criação de serviços e APIs com Java e Node.js.
+      </p>
+      <p>
+        Gosto de entender um problema de ponta a ponta — da tela que o usuário vê até
+        a lógica que roda por trás — e sigo explorando novas linguagens e ferramentas
+        para ampliar o que consigo construir.
+      </p>
+      <p>
+        Todos os projetos abaixo são puxados <strong>ao vivo</strong> do meu GitHub:
+        sempre que eu subo um repositório novo, ele aparece aqui automaticamente e
+        entra no ranking dos mais promissores.
+      </p>
+    </div>
+    <div class="stats" id="stats">
+      <div class="stat-card"><div class="stat-num" id="stat-repos">—</div><div class="stat-label">Repositórios</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-stars">—</div><div class="stat-label">Estrelas totais</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-followers">—</div><div class="stat-label">Seguidores</div></div>
+      <div class="stat-card"><div class="stat-num" id="stat-langs">—</div><div class="stat-label">Linguagens usadas</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head reveal">
+    <div class="tag">// stack</div>
+    <h2>Linguagens e tecnologias</h2>
+  </div>
+
+  <div class="chips reveal">
+    <div class="chip"><span class="dotcolor" style="background:#e34c26"></span>HTML</div>
+    <div class="chip"><span class="dotcolor" style="background:#563d7c"></span>CSS</div>
+    <div class="chip"><span class="dotcolor" style="background:#f1e05a"></span>JavaScript</div>
+    <div class="chip"><span class="dotcolor" style="background:#b07219"></span>Java</div>
+    <div class="chip"><span class="dotcolor" style="background:#3c873a"></span>Node.js</div>
+    <div class="chip"><span class="dotcolor" style="background:#8B949E"></span>+ outras em aprendizado</div>
+  </div>
+
+  <div class="reveal">
+    <div class="tag" style="margin-bottom:18px;display:block;">detectado nos repositórios (GitHub)</div>
+    <div class="lang-bars" id="lang-bars">
+      <div class="state-msg">carregando linguagens...</div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="section-head reveal">
+    <div class="tag">// ranking automático</div>
+    <h2>Projetos — do mais ao menos promissor</h2>
+    <p style="color:var(--muted);margin-top:10px;max-width:640px;">
+      Ranqueado ao vivo com base em estrelas, forks e atividade recente de cada
+      repositório público. Atualiza sozinho sempre que um projeto novo é criado.
+    </p>
+  </div>
+  <div class="board reveal" id="board">
+    <div class="state-msg"><div class="spinner"></div>buscando repositórios de github.com/lucasl2008...</div>
+  </div>
+</section>
+
+<footer id="contato">
+  <div class="footer-name">Lucas Leon Oliveira de Menezes — feito com HTML, CSS, JS e a API do GitHub</div>
+  <a class="footer-link" href="https://github.com/lucasl2008" target="_blank" rel="noopener">github.com/lucasl2008 ↗</a>
+</footer>
+
+<script>
+  // ---------- typing effect ----------
+  const statuses = ['"aberto a novos projetos"', '"aprendendo sempre"', '"construindo algo novo"'];
+  const typedEl = document.getElementById('typed-line');
+  let sIdx = 0, cIdx = 0, deleting = false;
+  function typeLoop(){
+    const full = statuses[sIdx];
+    const base = '<span class="prop">status</span><span class="punct">:</span> <span class="str">';
+    if(!deleting){
+      cIdx++;
+      if(cIdx > full.length){ deleting = true; setTimeout(typeLoop, 1400); return; }
+    } else {
+      cIdx--;
+      if(cIdx < 0){ deleting = false; sIdx = (sIdx+1) % statuses.length; cIdx = 0; }
+    }
+    typedEl.innerHTML = base + full.slice(0, cIdx) + '</span><span class="cursor" style="height:1em;"></span>';
+    setTimeout(typeLoop, deleting ? 45 : 90);
+  }
+  typeLoop();
+
+  // ---------- scroll reveal ----------
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // ---------- GitHub live data ----------
+  const USERNAME = 'lucasl2008';
+  const LANG_COLORS = {
+    JavaScript:'#f1e05a', TypeScript:'#3178c6', HTML:'#e34c26', CSS:'#563d7c',
+    Java:'#b07219', Python:'#3572A5', 'Jupyter Notebook':'#DA5B0B', PHP:'#4F5D95',
+    C:'#555555', 'C++':'#f34b7d', 'C#':'#178600', Go:'#00ADD8', Ruby:'#701516',
+    Shell:'#89e051', Dockerfile:'#384d54', Kotlin:'#A97BFF', Swift:'#ffac45',
+    Vue:'#41b883', Rust:'#dea584', Dart:'#00B4AB', SCSS:'#c6538c'
+  };
+  function langColor(name){ return LANG_COLORS[name] || '#8B949E'; }
+  function timeAgo(dateStr){
+    const diff = (Date.now() - new Date(dateStr).getTime()) / 86400000;
+    if(diff < 1) return 'hoje';
+    if(diff < 30) return Math.floor(diff)+'d atrás';
+    if(diff < 365) return Math.floor(diff/30)+'m atrás';
+    return Math.floor(diff/365)+'a atrás';
+  }
+
+  async function loadGithub(){
+    try{
+      const [userRes, reposRes] = await Promise.all([
+        fetch(`https://api.github.com/users/${USERNAME}`),
+        fetch(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated`)
+      ]);
+      if(!userRes.ok || !reposRes.ok) throw new Error('api-error');
+      const user = await userRes.json();
+      let repos = await reposRes.json();
+
+      document.getElementById('stat-repos').textContent = user.public_repos ?? repos.length;
+      document.getElementById('stat-followers').textContent = user.followers ?? '—';
+
+      const totalStars = repos.reduce((s,r)=>s+(r.stargazers_count||0),0);
+      document.getElementById('stat-stars').textContent = totalStars;
+
+      // language distribution across all repos
+      const langCount = {};
+      repos.forEach(r=>{ if(r.language) langCount[r.language] = (langCount[r.language]||0)+1; });
+      const langEntries = Object.entries(langCount).sort((a,b)=>b[1]-a[1]);
+      document.getElementById('stat-langs').textContent = langEntries.length || '—';
+
+      const langBarsEl = document.getElementById('lang-bars');
+      if(langEntries.length === 0){
+        langBarsEl.innerHTML = '<div class="state-msg">sem dados de linguagem ainda — crie um repositório com código!</div>';
+      } else {
+        const maxCount = langEntries[0][1];
+        langBarsEl.innerHTML = langEntries.slice(0,8).map(([name,count])=>`
+          <div class="lang-row">
+            <span>${name}</span>
+            <div class="lang-track"><div class="lang-fill" data-w="${(count/maxCount*100)}" style="background:${langColor(name)}"></div></div>
+            <span style="color:var(--muted);text-align:right;">${count} repo${count>1?'s':''}</span>
+          </div>`).join('');
+        setTimeout(()=>{
+          document.querySelectorAll('.lang-fill').forEach(el=>{ el.style.width = el.dataset.w + '%'; });
+        }, 200);
+      }
+
+      // ---------- ranking ----------
+      const own = repos.filter(r=>!r.fork);
+      const pool = own.length ? own : repos;
+      if(pool.length === 0){
+        document.getElementById('board').innerHTML = '<div class="state-msg">nenhum repositório público encontrado ainda. crie um no GitHub e ele aparece aqui!</div>';
+        return;
+      }
+
+      const now = Date.now();
+      const scored = pool.map(r=>{
+        const daysSincePush = (now - new Date(r.pushed_at).getTime()) / 86400000;
+        const recencyScore = Math.max(0, 60 - daysSincePush) * 0.8; // ativo nos últimos ~2 meses pesa mais
+        const score = (r.stargazers_count*5) + (r.forks_count*3) + (r.watchers_count*1) + recencyScore + 5;
+        return {...r, score};
+      }).sort((a,b)=>b.score - a.score);
+
+      const maxScore = scored[0].score || 1;
+      const medals = ['🥇','🥈','🥉'];
+
+      document.getElementById('board').innerHTML = scored.map((r,i)=>`
+        <div class="repo-card ${i===0?'top1':''}">
+          <div class="rank ${i<3?'medal':''}">${i<3 ? medals[i] : (i+1)}</div>
+          <div>
+            <div class="repo-name">
+              <a href="${r.html_url}" target="_blank" rel="noopener">${r.name}</a>
+              ${i===0?'<span class="promising-badge">mais promissor</span>':''}
+            </div>
+            <div class="repo-desc">${r.description ? r.description : 'sem descrição.'}</div>
+            <div class="repo-meta">
+              ${r.language ? `<span><span class="dotcolor" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${langColor(r.language)}"></span>${r.language}</span>` : ''}
+              <span>⭐ ${r.stargazers_count}</span>
+              <span>🍴 ${r.forks_count}</span>
+              <span>atualizado ${timeAgo(r.pushed_at)}</span>
+            </div>
+          </div>
+          <div class="score-wrap">
+            <div class="score-num">score ${Math.round(r.score)}</div>
+            <div class="score-track"><div class="score-fill" data-w="${(r.score/maxScore*100)}"></div></div>
+          </div>
+        </div>
+      `).join('');
+
+      setTimeout(()=>{
+        document.querySelectorAll('.score-fill').forEach(el=>{ el.style.width = el.dataset.w + '%'; });
+      }, 200);
+
+    } catch(err){
+      document.getElementById('board').innerHTML = `
+        <div class="state-msg">
+          Não consegui buscar os repositórios agora (a API pública do GitHub tem limite de requisições por hora).<br>
+          Recarregue a página em alguns minutos, ou visite
+          <a href="https://github.com/${USERNAME}" target="_blank" rel="noopener" style="color:var(--gold);">github.com/${USERNAME}</a> diretamente.
+        </div>`;
+      document.getElementById('lang-bars').innerHTML = '<div class="state-msg">dados indisponíveis no momento.</div>';
+    }
+  }
+  loadGithub();
+</script>
+</body>
+</html>
